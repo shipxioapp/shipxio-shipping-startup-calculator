@@ -124,7 +124,8 @@ $shipxio_shipping_startup_calculator_priorities = shipxio_shipping_startup_calcu
                     <?php endforeach; ?>
                 </div>
 
-                <button type="button" class="calculator-bulk" data-ssc-id="bulk-toggle" data-select-label="<?php echo esc_attr__('Select All', 'shipxio-shipping-startup-calculator'); ?>" data-clear-label="<?php echo esc_attr__('Clear All', 'shipxio-shipping-startup-calculator'); ?>"><?php echo esc_html__('Select All', 'shipxio-shipping-startup-calculator'); ?></button>
+                <?php // Hidden when an administrator has removed every item. ?>
+                <button type="button" class="calculator-bulk" data-ssc-id="bulk-toggle"<?php echo $items ? '' : ' hidden'; ?> data-select-label="<?php echo esc_attr__('Select All', 'shipxio-shipping-startup-calculator'); ?>" data-clear-label="<?php echo esc_attr__('Clear All', 'shipxio-shipping-startup-calculator'); ?>"><?php echo esc_html__('Select All', 'shipxio-shipping-startup-calculator'); ?></button>
             </div>
 
             <div class="calculator-summary" role="group" aria-labelledby="<?php echo esc_attr($id); ?>-summary-title">

@@ -35,6 +35,39 @@ function shipxio_shipping_startup_calculator_register_settings()
         'shipxio_shipping_startup_calculator_items',
         array('class' => 'shipxio-startup-new-row')
     );
+
+    // Removed built-in items can be brought back.
+    if (shipxio_shipping_startup_calculator_removed_keys(get_option('shipxio_shipping_startup_calculator_items', array()))) {
+        add_settings_field(
+            'shipxio_shipping_startup_calculator_removed_items',
+            __('Removed items', 'shipxio-shipping-startup-calculator'),
+            'shipxio_shipping_startup_calculator_render_removed_items',
+            'shipxio-shipping-startup-calculator',
+            'shipxio_shipping_startup_calculator_items',
+            array('class' => 'shipxio-startup-removed-row')
+        );
+    }
+}
+
+/** Restore checkboxes for removed built-in items. */
+function shipxio_shipping_startup_calculator_render_removed_items()
+{
+    $removed = shipxio_shipping_startup_calculator_removed_keys(get_option('shipxio_shipping_startup_calculator_items', array()));
+    $names = array_column(shipxio_shipping_startup_calculator_items(true), 'name', 'key');
+    ?>
+    <div class="shipxio-startup-item-fields">
+        <?php foreach ($removed as $key) : ?>
+            <label class="shipxio-startup-remove">
+                <input type="checkbox" name="shipxio_shipping_startup_calculator_items[_restore][]" value="<?php echo esc_attr($key); ?>">
+                <?php
+                /* translators: %s: calculator item name. */
+                echo esc_html(sprintf(__('Restore %s', 'shipxio-shipping-startup-calculator'), $names[$key] ?? $key));
+                ?>
+            </label>
+        <?php endforeach; ?>
+        <p class="description"><?php echo esc_html__('Restored items return with their saved name, description, price, and priority, at the end of the list.', 'shipxio-shipping-startup-calculator'); ?></p>
+    </div>
+    <?php
 }
 
 /** Record a rejected value; the previous value is kept. */
@@ -154,9 +187,27 @@ function shipxio_shipping_startup_calculator_sanitize_custom_item($submitted, $k
 function shipxio_shipping_startup_calculator_sanitize_items($value)
 {
     $value = is_array($value) ? $value : array();
-    $current = shipxio_shipping_startup_calculator_items();
+    // Include removed built-in items so their saved overrides are kept.
+    $current = shipxio_shipping_startup_calculator_items(true);
     $currentByKey = array_column($current, null, 'key');
     $overrides = array();
+
+    // Removed built-in items: already removed (saved, or this value's own list
+    // on a repeat sanitize pass), plus newly ticked, minus restored.
+    $removed = array_merge(
+        shipxio_shipping_startup_calculator_removed_keys(get_option('shipxio_shipping_startup_calculator_items', array())),
+        shipxio_shipping_startup_calculator_removed_keys($value)
+    );
+    foreach (shipxio_shipping_startup_calculator_default_items() as $item) {
+        if (is_array($value[$item['key']] ?? null) && ! empty($value[$item['key']]['remove'])) {
+            $removed[] = $item['key'];
+        }
+    }
+    $restore = is_array($value['_restore'] ?? null) ? $value['_restore'] : array();
+    $removed = array_values(array_diff(array_unique($removed), $restore));
+    if ($removed) {
+        $overrides['_removed'] = shipxio_shipping_startup_calculator_removed_keys(array('_removed' => $removed));
+    }
 
     foreach (shipxio_shipping_startup_calculator_default_items() as $item) {
         $previous = $currentByKey[$item['key']];
@@ -248,7 +299,11 @@ function shipxio_shipping_startup_calculator_sanitize_items($value)
         $overrides['_custom'] = array_values($customs);
     }
 
-    $natural = array_merge(array_column(shipxio_shipping_startup_calculator_default_items(), 'key'), array_keys($customs));
+    // Order covers active items only; a restored item returns at the end.
+    $natural = array_merge(
+        array_values(array_diff(array_column(shipxio_shipping_startup_calculator_default_items(), 'key'), $removed)),
+        array_keys($customs)
+    );
     $requested = $value['_order'] ?? array_column($current, 'key');
     $ordered = array_column(
         shipxio_shipping_startup_calculator_apply_order(array_map(static fn ($key) => array('key' => $key), $natural), $requested),
@@ -371,10 +426,6 @@ function shipxio_shipping_startup_calculator_render_item_fields($args)
                 <?php shipxio_shipping_startup_calculator_render_pricing_select($id, $name, shipxio_shipping_startup_calculator_pricing_type($item)); ?>
                 <label for="<?php echo esc_attr($id); ?>-price"><?php echo esc_html__('Price or price text', 'shipxio-shipping-startup-calculator'); ?></label>
                 <input type="text" class="regular-text" id="<?php echo esc_attr($id); ?>-price" name="<?php echo esc_attr($name); ?>[price]" value="<?php echo esc_attr(null === $item['cost'] ? $item['price_label'] : shipxio_shipping_startup_calculator_cost_input_value($item['cost'])); ?>">
-                <label class="shipxio-startup-remove">
-                    <input type="checkbox" name="<?php echo esc_attr($name); ?>[remove]" value="1">
-                    <?php echo esc_html__('Remove this item when saving', 'shipxio-shipping-startup-calculator'); ?>
-                </label>
             <?php elseif (null === $item['cost']) : ?>
                 <label for="<?php echo esc_attr($id); ?>-price-label"><?php echo esc_html__('Price text (shown as written, not included in totals)', 'shipxio-shipping-startup-calculator'); ?></label>
                 <input type="text" class="regular-text" id="<?php echo esc_attr($id); ?>-price-label" name="<?php echo esc_attr($name); ?>[price_label]" value="<?php echo esc_attr($item['price_label']); ?>" required>
@@ -387,6 +438,15 @@ function shipxio_shipping_startup_calculator_render_item_fields($args)
                 </label>
                 <input type="text" class="regular-text" inputmode="decimal" id="<?php echo esc_attr($id); ?>-cost" name="<?php echo esc_attr($name); ?>[cost]" value="<?php echo esc_attr(shipxio_shipping_startup_calculator_cost_input_value($item['cost'])); ?>" required>
             <?php endif; ?>
+            <?php // Every item can be removed; saving asks for confirmation (admin.js). ?>
+            <label class="shipxio-startup-remove">
+                <input type="checkbox" name="<?php echo esc_attr($name); ?>[remove]" value="1" data-shipxio-remove="<?php echo esc_attr($item['name']); ?>">
+                <?php
+                echo esc_html($custom
+                    ? __('Remove this item when saving (added items are deleted)', 'shipxio-shipping-startup-calculator')
+                    : __('Remove this item when saving (built-in items can be restored)', 'shipxio-shipping-startup-calculator'));
+                ?>
+            </label>
         </div>
         <?php
         break;
@@ -454,7 +514,8 @@ function shipxio_shipping_startup_calculator_render_settings_page()
             <span class="shipxio-startup-version"><?php echo esc_html('v' . SHIPXIO_SHIPPING_STARTUP_CALCULATOR_VERSION); ?></span>
         </header>
 
-        <form method="post" action="options.php" class="shipxio-startup-form">
+        <?php /* translators: %s: list of calculator item names, one per line. */ ?>
+        <form method="post" action="options.php" class="shipxio-startup-form" data-shipxio-remove-confirm="<?php echo esc_attr__("Remove these items from the calculator?\n\n%s\n\nBuilt-in items can be restored later. Added items are deleted.", 'shipxio-shipping-startup-calculator'); ?>">
             <?php settings_fields('shipxio_shipping_startup_calculator'); ?>
             <section class="shipxio-startup-card">
                 <div class="shipxio-startup-card-head">

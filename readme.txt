@@ -28,7 +28,7 @@ JMD one-time amounts contribute only to the startup total. USD monthly amounts c
 
 With every default item selected, the estimates are J$148,000 startup, US$19.99/month, and US$183.88/year.
 
-The calculator includes Go Ship example boards for Logo Design and Brand Identity, shown through accessible info buttons beside each item. In Settings > Shipxio Shipping Startup Calculator, administrators can edit each item's name, description, priority, and price; add their own items with JMD one-time, USD monthly, USD yearly, or variable pricing; remove added items; and reorder all items. Built-in items keep their currencies and billing periods. JMD prices are whole numbers and USD prices allow two decimal places; invalid prices are rejected and the previous price is kept. Items show a small Required, Recommended, or Optional badge (or none), editable for every item in Settings. Priority does not change the display order. Images are fixed.
+The calculator includes Go Ship example boards for Logo Design and Brand Identity, shown through accessible info buttons beside each item. In Settings > Shipxio Shipping Startup Calculator, administrators can edit each item's name, description, priority, and price; add their own items with JMD one-time, USD monthly, USD yearly, or variable pricing; remove any item, with confirmation (removed built-in items can be restored); and reorder all items. Built-in items keep their currencies and billing periods. JMD prices are whole numbers and USD prices allow two decimal places; invalid prices are rejected and the previous price is kept. Items show a small Required, Recommended, or Optional badge (or none), editable for every item in Settings. Priority does not change the display order. Images are fixed.
 
 Calculations run locally in the browser and have no external service or API dependency. The updater checks a public manifest on GitHub and downloads this plugin's own GitHub Release ZIPs. Calculator selections and settings are not sent to GitHub.
 
@@ -67,6 +67,9 @@ Updates use the public repository at https://github.com/shipxioapp/shipxio-shipp
 Compatibility metadata follows the approved Shipxio Connect baseline. Source and isolated fixtures have been checked; these checks do not establish live WordPress activation, authenticated settings saves, Gutenberg, or Elementor acceptance.
 
 == Changelog ==
+
+= 1.0.8 =
+* Maintenance and improvements.
 
 = 1.0.7 =
 * Maintenance and improvements.

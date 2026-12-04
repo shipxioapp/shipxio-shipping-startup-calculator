@@ -127,6 +127,30 @@
         refresh();
     }
 
+    /** Ask before saving when any item is marked for removal. */
+    function initRemoveConfirmation() {
+        const form = document.querySelector('.shipxio-startup-admin form[data-shipxio-remove-confirm]');
+
+        if (!form) {
+            return;
+        }
+
+        form.addEventListener('submit', (event) => {
+            const names = Array.from(form.querySelectorAll('input[data-shipxio-remove]:checked'))
+                .map((input) => `• ${input.dataset.shipxioRemove}`);
+
+            if (names.length === 0) {
+                return;
+            }
+
+            const message = (form.dataset.shipxioRemoveConfirm || '%s').replace('%s', names.join('\n'));
+            if (!window.confirm(message)) {
+                event.preventDefault();
+            }
+        });
+    }
+
     initCopyButtons();
     initReorder();
+    initRemoveConfirmation();
 })();

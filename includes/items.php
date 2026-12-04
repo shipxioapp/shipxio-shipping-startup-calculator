@@ -307,10 +307,14 @@ function shipxio_shipping_startup_calculator_apply_order($items, $order)
  * The effective calculator items.
  *
  * The saved option holds deviations from the defaults keyed by item key, plus
- * two reserved entries: "_custom" (administrator-added items) and "_order"
- * (display order). Item keys never start with an underscore.
+ * three reserved entries: "_custom" (administrator-added items), "_order"
+ * (display order), and "_removed" (built-in items excluded from the
+ * calculator). Item keys never start with an underscore.
+ *
+ * Removed built-in items keep their saved overrides, so restoring one brings
+ * it back as it was. Pass $include_removed to get them (settings use this).
  */
-function shipxio_shipping_startup_calculator_items()
+function shipxio_shipping_startup_calculator_items($include_removed = false)
 {
     $items = shipxio_shipping_startup_calculator_default_items();
     $saved = get_option('shipxio_shipping_startup_calculator_items', array());
@@ -359,5 +363,20 @@ function shipxio_shipping_startup_calculator_items()
         }
     }
 
+    if (! $include_removed) {
+        $removed = shipxio_shipping_startup_calculator_removed_keys($saved);
+        $items = array_values(array_filter($items, static fn ($item) => ! in_array($item['key'], $removed, true)));
+    }
+
     return shipxio_shipping_startup_calculator_apply_order($items, $saved['_order'] ?? null);
+}
+
+/** Built-in item keys the saved option excludes; unknown keys are ignored. */
+function shipxio_shipping_startup_calculator_removed_keys($saved)
+{
+    $removed = is_array($saved) && is_array($saved['_removed'] ?? null) ? $saved['_removed'] : array();
+    return array_values(array_intersect(
+        array_column(shipxio_shipping_startup_calculator_default_items(), 'key'),
+        $removed
+    ));
 }

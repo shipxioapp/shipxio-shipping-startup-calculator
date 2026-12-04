@@ -53,7 +53,8 @@ Add either shortcode to WordPress content, a Gutenberg Shortcode block, or Eleme
 Open Settings > Shipxio Shipping Startup Calculator to manage the calculator items:
 
 - **Edit** each item's name, description, priority (Required, Recommended, Optional, or None), and price. Priority controls the small badge beside the item name and does not change the order. A built-in item keeps its currency and billing period; for Logistics Provider / Warehouse, the price is the text shown in place of an amount.
-- **Add** an item by filling in the blank "Add an item" fields and saving. Choose its pricing: JMD one-time, USD per month, USD per year, or varies (shown as text and not included in totals) and its priority. Added items can be edited or removed later.
+- **Add** an item by filling in the blank "Add an item" fields and saving. Choose its pricing: JMD one-time, USD per month, USD per year, or varies (shown as text and not included in totals) and its priority. Added items can be edited later.
+- **Remove** any item, built-in or added, by ticking "Remove this item when saving" and confirming when you save. Removed items disappear from the calculator and its totals. Removed built-in items keep their saved changes and can be brought back from the "Removed items" row (they return at the end of the list); removed added items are deleted.
 - **Reorder** items with the Up and Down buttons, then save. The calculator shows items in the saved order.
 
 JMD prices are whole numbers and USD prices allow up to two decimal places; both must be zero or more. An invalid price is rejected with an error message and the previous price is kept. Built-in items keep their default prices until you change them. The settings page also provides shortcode examples and copy buttons.
