@@ -9,12 +9,11 @@ A WordPress calculator for people planning to start a shipping company. Estimate
 | Business Registration | J$6,000 |
 | Logistics Provider / Warehouse | Free – Varies |
 | Shipping Software | US$19.99/month |
+| Landing Page | FREE with Shipxio |
 | Logo Design | J$12,000 |
 | Brand Identity | J$30,000 |
-| Domain Name | US$20/year |
-| Business Email | US$20/year |
-| Web Hosting | US$143.88/year |
-| Website | J$100,000 |
+| Domain Name | US$19.99/year |
+| Business Email | US$24/year |
 
 Items appear in this default order until an administrator saves a different one. Administrators can change these prices, add their own items, and reorder the list (see [Settings](#settings)).
 
@@ -22,9 +21,9 @@ Costs are shown separately by currency and billing period. There is no currency 
 
 | Estimate | Total with all default items selected |
 | --- | --- |
-| Startup total | J$148,000 |
+| Startup total | J$48,000 |
 | Monthly expenses | US$19.99/month |
-| Yearly expenses | US$183.88/year |
+| Yearly expenses | US$43.99/year |
 
 ## Requirements
 

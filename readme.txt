@@ -17,12 +17,11 @@ Shipxio Shipping Startup Calculator helps people planning to start a shipping co
 * Business Registration (J$6,000)
 * Logistics Provider / Warehouse (Free – Varies)
 * Shipping Software (US$19.99/month)
+* Landing Page (FREE with Shipxio)
 * Logo Design (J$12,000)
 * Brand Identity (J$30,000)
-* Domain Name (US$20/year)
-* Business Email (US$20/year)
-* Web Hosting (US$143.88/year)
-* Website (J$100,000)
+* Domain Name (US$19.99/year)
+* Business Email (US$24/year)
 
 JMD one-time amounts contribute only to the startup total. USD monthly amounts contribute only to Monthly expenses, and USD yearly amounts contribute only to Yearly expenses. There is no currency conversion or exchange rate. Recurring rows disappear when their totals are zero. Variable prices, such as "Free – Varies", are shown as text and never contribute to any total.
 
@@ -67,6 +66,9 @@ Updates use the public repository at https://github.com/shipxioapp/shipxio-shipp
 Compatibility metadata follows the approved Shipxio Connect baseline. Source and isolated fixtures have been checked; these checks do not establish live WordPress activation, authenticated settings saves, Gutenberg, or Elementor acceptance.
 
 == Changelog ==
+
+= 1.0.9 =
+* Maintenance and improvements.
 
 = 1.0.8 =
 * Maintenance and improvements.

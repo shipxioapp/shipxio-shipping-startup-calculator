@@ -120,7 +120,7 @@
 .shipxio-shipping-startup-calculator .calculator-form {
     display: block;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0.75rem;
     border: 0;
 }
 
@@ -278,37 +278,28 @@
 .shipxio-shipping-startup-calculator .calculator-priority {
     display: inline-flex;
     align-items: center;
-    padding: 0.125rem 0.4375rem;
+    padding: 0.1875rem 0.5rem;
     border-radius: var(--mpx-brd-pill, 999rem);
     font-size: 0.625rem;
-    border: 1px solid transparent;
+    border: 0;
+    color: var(--mpx-clr-wh, #ffffff);
     font-weight: var(--mpx-fw-md, 500);
     line-height: 1.2;
     letter-spacing: 0.01em;
     white-space: nowrap;
 }
 
-/* Text is the feedback token deepened with the black token for AA contrast on
-   the tint; the plain token remains the fallback where color-mix is missing. */
+/* Solid badges inherit the site's dark feedback colors. */
 .shipxio-shipping-startup-calculator .calculator-priority.priority-required {
-    border-color: color-mix(in srgb, var(--mpx-clr-err-l, #D7291F) 38%, transparent);
-    background: color-mix(in srgb, var(--mpx-clr-err-l, #D7291F) 14%, transparent);
-    color: var(--mpx-clr-err-l, #D7291F);
-    color: color-mix(in srgb, var(--mpx-clr-err-l, #D7291F) 72%, var(--mpx-clr-blk, #000000));
+    background: var(--mpx-clr-err-d, #D73337);
 }
 
 .shipxio-shipping-startup-calculator .calculator-priority.priority-recommended {
-    border-color: color-mix(in srgb, var(--mpx-clr-warn-l, #AB7500) 42%, transparent);
-    background: color-mix(in srgb, var(--mpx-clr-warn-l, #AB7500) 16%, transparent);
-    color: var(--mpx-clr-warn-l, #AB7500);
-    color: color-mix(in srgb, var(--mpx-clr-warn-l, #AB7500) 62%, var(--mpx-clr-blk, #000000));
+    background: var(--mpx-clr-warn-d, #C18200);
 }
 
 .shipxio-shipping-startup-calculator .calculator-priority.priority-optional {
-    border-color: color-mix(in srgb, var(--mpx-clr-succ-l, #2C8724) 38%, transparent);
-    background: color-mix(in srgb, var(--mpx-clr-succ-l, #2C8724) 14%, transparent);
-    color: var(--mpx-clr-succ-l, #2C8724);
-    color: color-mix(in srgb, var(--mpx-clr-succ-l, #2C8724) 70%, var(--mpx-clr-blk, #000000));
+    background: var(--mpx-clr-succ-d, #3CAD32);
 }
 
 .shipxio-shipping-startup-calculator .calculator-item-price {
