@@ -78,9 +78,11 @@ function shipxio_shipping_startup_calculator_default_items()
             // Variable pricing: shown as text, never counted in any total.
             'key' => 'logistics-provider',
             'name' => 'Logistics Provider / Warehouse',
-            'description' => 'Some logistics providers offer free setup, while others charge a fee. Package handling, freight, and other service charges are billed separately.',
+            'description' => 'Compare warehouse and freight forwarding options for shipping from Florida to Jamaica. Service charges vary by provider and shipping volume, with final pricing confirmed during onboarding. Options offered through Shipxio require an active Shipxio subscription.',
+            'resource_url' => 'https://shipxio.com/web.assets/resources/Shipxio-Warehouse-Freight-Forwarding-Options.pdf#toolbar=0&view=Fit',
+            'resource_label' => 'View warehouse and freight forwarding options (PDF)',
             'cost' => null,
-            'price_label' => 'Free – Varies',
+            'price_label' => 'Varies by provider',
             'currency' => '',
             'billing_period' => '',
             'priority' => 'required',
@@ -251,6 +253,8 @@ function shipxio_shipping_startup_calculator_custom_item($stored)
         'key' => $key,
         'name' => $name,
         'description' => is_string($stored['description'] ?? null) ? $stored['description'] : '',
+        'resource_url' => is_string($stored['resource_url'] ?? null) ? $stored['resource_url'] : '',
+        'resource_label' => is_string($stored['resource_label'] ?? null) ? $stored['resource_label'] : '',
         'cost' => null,
         'currency' => $types[$pricing][0],
         'billing_period' => $types[$pricing][1],
@@ -317,7 +321,7 @@ function shipxio_shipping_startup_calculator_items($include_removed = false)
         if (! is_array($override)) {
             continue;
         }
-        foreach (array('name', 'description') as $field) {
+        foreach (array('name', 'description', 'resource_url', 'resource_label') as $field) {
             if (isset($override[$field]) && is_string($override[$field])) {
                 $item[$field] = $override[$field];
             }

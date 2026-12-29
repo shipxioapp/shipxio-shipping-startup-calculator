@@ -376,11 +376,28 @@
 }
 
 .shipxio-shipping-startup-calculator .calculator-item-description,
+.shipxio-shipping-startup-calculator .calculator-resource,
 .shipxio-shipping-startup-calculator .calculator-details-intro,
 .shipxio-shipping-startup-calculator .calculator-details-list {
     color: var(--mpx-clr-gray-d, #636363);
     font-size: var(--mpx-fs-xs, clamp(0.84375rem, 0.82926rem + 0.061vw, 0.875rem));
     line-height: 1.5;
+}
+
+.shipxio-shipping-startup-calculator .calculator-resource {
+    margin-top: var(--mpx-pad-sm, 0.5rem);
+}
+
+.shipxio-shipping-startup-calculator .calculator-resource a {
+    color: var(--mpx-clr-pri, #2A7FFF);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    overflow-wrap: anywhere;
+}
+
+.shipxio-shipping-startup-calculator .calculator-resource a:focus-visible {
+    outline: 2px solid var(--mpx-clr-pri, #2A7FFF);
+    outline-offset: 2px;
 }
 
 .shipxio-shipping-startup-calculator .calculator-item-aside {

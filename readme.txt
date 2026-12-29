@@ -67,6 +67,9 @@ Compatibility metadata follows the approved Shipxio Connect baseline. Source and
 
 == Changelog ==
 
+= 1.0.10 =
+* Maintenance and improvements.
+
 = 1.0.9 =
 * Maintenance and improvements.
 

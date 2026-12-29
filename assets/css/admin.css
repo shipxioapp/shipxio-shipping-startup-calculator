@@ -162,6 +162,7 @@
 }
 
 .shipxio-startup-admin .form-table input[type="text"],
+.shipxio-startup-admin .form-table input[type="url"],
 .shipxio-startup-admin .form-table textarea {
     /* The border color stays as WordPress draws it, for contrast parity. */
     min-height: 36px;

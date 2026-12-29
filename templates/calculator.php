@@ -39,7 +39,8 @@ $shipxio_shipping_startup_calculator_priorities = shipxio_shipping_startup_calcu
                         $shipxio_shipping_startup_calculator_details = $shipxio_shipping_startup_calculator_item['details'] ?? null;
                         $shipxio_shipping_startup_calculator_priority = $shipxio_shipping_startup_calculator_item['priority'] ?? '';
                         $shipxio_shipping_startup_calculator_has_priority = isset($shipxio_shipping_startup_calculator_priorities[$shipxio_shipping_startup_calculator_priority]);
-                        $shipxio_shipping_startup_calculator_has_info = '' !== trim($shipxio_shipping_startup_calculator_item['description']) || isset($shipxio_shipping_startup_calculator_item['aside']) || null !== $shipxio_shipping_startup_calculator_details;
+                        $shipxio_shipping_startup_calculator_resource_url = esc_url($shipxio_shipping_startup_calculator_item['resource_url'] ?? '', array('http', 'https'));
+                        $shipxio_shipping_startup_calculator_has_info = '' !== trim($shipxio_shipping_startup_calculator_item['description']) || isset($shipxio_shipping_startup_calculator_item['aside']) || null !== $shipxio_shipping_startup_calculator_details || '' !== $shipxio_shipping_startup_calculator_resource_url;
                         $shipxio_shipping_startup_calculator_priority_id = $shipxio_shipping_startup_calculator_input_id . '-priority';
                         $shipxio_shipping_startup_calculator_info_id = $shipxio_shipping_startup_calculator_input_id . '-info';
                         ?>
@@ -95,6 +96,9 @@ $shipxio_shipping_startup_calculator_priorities = shipxio_shipping_startup_calcu
                                 <div class="calculator-details-body" id="<?php echo esc_attr($shipxio_shipping_startup_calculator_info_id); ?>" hidden>
                                     <?php if ('' !== trim($shipxio_shipping_startup_calculator_item['description'])) : ?>
                                         <p class="calculator-item-description"><?php echo esc_html($shipxio_shipping_startup_calculator_item['description']); ?></p>
+                                    <?php endif; ?>
+                                    <?php if ('' !== $shipxio_shipping_startup_calculator_resource_url) : ?>
+                                        <p class="calculator-resource"><a href="<?php echo $shipxio_shipping_startup_calculator_resource_url; ?>"><?php echo esc_html(trim($shipxio_shipping_startup_calculator_item['resource_label'] ?? '') ?: __('Learn more', 'shipxio-shipping-startup-calculator')); ?></a></p>
                                     <?php endif; ?>
                                     <?php if (isset($shipxio_shipping_startup_calculator_item['aside'])) : ?>
                                         <p class="calculator-item-aside"><?php echo esc_html($shipxio_shipping_startup_calculator_item['aside']); ?></p>

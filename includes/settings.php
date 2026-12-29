@@ -99,6 +99,8 @@ function shipxio_shipping_startup_calculator_stored_custom_item($item)
         'key' => $item['key'],
         'name' => $item['name'],
         'description' => $item['description'],
+        'resource_url' => $item['resource_url'] ?? '',
+        'resource_label' => $item['resource_label'] ?? '',
         'pricing' => shipxio_shipping_startup_calculator_pricing_type($item),
     );
     if (isset($item['priority'])) {
@@ -110,6 +112,39 @@ function shipxio_shipping_startup_calculator_stored_custom_item($item)
         $stored['cost'] = (float) $item['cost'];
     }
     return $stored;
+}
+
+/** Optional resource fields; invalid URLs keep the previous URL. */
+function shipxio_shipping_startup_calculator_sanitize_resource($submitted, $previous, $key, $name)
+{
+    $resource = array();
+    foreach (array('resource_url', 'resource_label') as $field) {
+        $resource[$field] = $previous[$field] ?? '';
+        if (! isset($submitted[$field]) || ! is_string($submitted[$field])) {
+            continue;
+        }
+        if ('resource_label' === $field) {
+            $resource[$field] = sanitize_text_field($submitted[$field]);
+            continue;
+        }
+        $url = trim($submitted[$field]);
+        if ('' === $url) {
+            $resource[$field] = '';
+            continue;
+        }
+        $parts = wp_parse_url($url);
+        $clean = esc_url_raw($url, array('http', 'https'));
+        if (! is_array($parts) || empty($parts['host']) || ! in_array(strtolower($parts['scheme'] ?? ''), array('http', 'https'), true) || '' === $clean) {
+            shipxio_shipping_startup_calculator_settings_error(
+                'invalid-resource-url-' . $key,
+                /* translators: %s: calculator item name. */
+                sprintf(__('%s: enter a complete http or https resource URL. The previous URL was kept.', 'shipxio-shipping-startup-calculator'), $name)
+            );
+            continue;
+        }
+        $resource[$field] = $clean;
+    }
+    return $resource;
 }
 
 /**
@@ -150,6 +185,7 @@ function shipxio_shipping_startup_calculator_sanitize_custom_item($submitted, $k
         'description' => sanitize_textarea_field(is_string($submitted['description'] ?? null) ? $submitted['description'] : ''),
         'pricing' => $pricing,
     );
+    $stored = array_merge($stored, shipxio_shipping_startup_calculator_sanitize_resource($submitted, $previous ?? array(), $key, $name));
 
     // Priority is optional: an unknown value means no badge.
     $priority = $submitted['priority'] ?? '';
@@ -219,6 +255,12 @@ function shipxio_shipping_startup_calculator_sanitize_items($value)
             }
             $text = 'name' === $field ? sanitize_text_field($text) : sanitize_textarea_field($text);
             if ($text !== $item[$field]) {
+                $overrides[$item['key']][$field] = $text;
+            }
+        }
+
+        foreach (shipxio_shipping_startup_calculator_sanitize_resource($submitted, $previous, $item['key'], $previous['name']) as $field => $text) {
+            if ($text !== ($item[$field] ?? '')) {
                 $overrides[$item['key']][$field] = $text;
             }
         }
@@ -390,6 +432,17 @@ function shipxio_shipping_startup_calculator_mark_url()
     return plugin_dir_url(SHIPXIO_SHIPPING_STARTUP_CALCULATOR_FILE) . 'assets/images/shipping-startup-calculator-mark.webp';
 }
 
+/** Shared resource controls for built-in, added and new items. */
+function shipxio_shipping_startup_calculator_render_resource_fields($id, $name, $item = array())
+{
+    ?>
+    <label for="<?php echo esc_attr($id); ?>-resource-url"><?php echo esc_html__('Resource URL (optional)', 'shipxio-shipping-startup-calculator'); ?></label>
+    <input type="url" class="regular-text" id="<?php echo esc_attr($id); ?>-resource-url" name="<?php echo esc_attr($name); ?>[resource_url]" value="<?php echo esc_attr($item['resource_url'] ?? ''); ?>">
+    <label for="<?php echo esc_attr($id); ?>-resource-label"><?php echo esc_html__('Resource link text (optional; defaults to Learn more)', 'shipxio-shipping-startup-calculator'); ?></label>
+    <input type="text" class="regular-text" id="<?php echo esc_attr($id); ?>-resource-label" name="<?php echo esc_attr($name); ?>[resource_label]" value="<?php echo esc_attr($item['resource_label'] ?? ''); ?>">
+    <?php
+}
+
 function shipxio_shipping_startup_calculator_render_item_fields($args)
 {
     foreach (shipxio_shipping_startup_calculator_items() as $item) {
@@ -421,6 +474,7 @@ function shipxio_shipping_startup_calculator_render_item_fields($args)
             <input type="text" class="regular-text" id="<?php echo esc_attr($id); ?>-name" name="<?php echo esc_attr($name); ?>[name]" value="<?php echo esc_attr($item['name']); ?>">
             <label for="<?php echo esc_attr($id); ?>-description"><?php echo esc_html__('Description', 'shipxio-shipping-startup-calculator'); ?></label>
             <textarea class="large-text" rows="3" id="<?php echo esc_attr($id); ?>-description" name="<?php echo esc_attr($name); ?>[description]"><?php echo esc_textarea($item['description']); ?></textarea>
+            <?php shipxio_shipping_startup_calculator_render_resource_fields($id, $name, $item); ?>
             <?php shipxio_shipping_startup_calculator_render_priority_select($id, $name, $item['priority'] ?? ''); ?>
             <?php if ($custom) : ?>
                 <?php shipxio_shipping_startup_calculator_render_pricing_select($id, $name, shipxio_shipping_startup_calculator_pricing_type($item)); ?>
@@ -464,6 +518,7 @@ function shipxio_shipping_startup_calculator_render_new_item_fields()
         <input type="text" class="regular-text" id="<?php echo esc_attr($id); ?>-name" name="<?php echo esc_attr($name); ?>[name]" value="">
         <label for="<?php echo esc_attr($id); ?>-description"><?php echo esc_html__('Description', 'shipxio-shipping-startup-calculator'); ?></label>
         <textarea class="large-text" rows="3" id="<?php echo esc_attr($id); ?>-description" name="<?php echo esc_attr($name); ?>[description]"></textarea>
+        <?php shipxio_shipping_startup_calculator_render_resource_fields($id, $name); ?>
         <?php shipxio_shipping_startup_calculator_render_priority_select($id, $name, ''); ?>
         <?php shipxio_shipping_startup_calculator_render_pricing_select($id, $name, 'jmd_one_time'); ?>
         <label for="<?php echo esc_attr($id); ?>-price"><?php echo esc_html__('Price or price text', 'shipxio-shipping-startup-calculator'); ?></label>

@@ -7,7 +7,7 @@ A WordPress calculator for people planning to start a shipping company. Estimate
 | Item | Default price |
 | --- | --- |
 | Business Registration | J$6,000 |
-| Logistics Provider / Warehouse | Free – Varies |
+| Logistics Provider / Warehouse | Varies by provider |
 | Shipping Software | US$19.99/month |
 | Landing Page | FREE with Shipxio |
 | Logo Design | J$12,000 |
@@ -52,6 +52,7 @@ Add either shortcode to WordPress content, a Gutenberg Shortcode block, or Eleme
 Open Settings > Shipxio Shipping Startup Calculator to manage the calculator items:
 
 - **Edit** each item's name, description, priority (Required, Recommended, Optional, or None), and price. Priority controls the small badge beside the item name and does not change the order. A built-in item keeps its currency and billing period; for Logistics Provider / Warehouse, the price is the text shown in place of an amount.
+- **Resource links** are optional for every item. Enter a complete HTTP or HTTPS URL and optional link text (defaults to "Learn more"). Clear the URL to hide the link. The logistics item defaults to the warehouse and freight forwarding options PDF; its final pricing is confirmed during onboarding, and options offered through Shipxio require an active Shipxio subscription. Saved description, price text and resource overrides take precedence over defaults.
 - **Add** an item by filling in the blank "Add an item" fields and saving. Choose its pricing: JMD one-time, USD per month, USD per year, or varies (shown as text and not included in totals) and its priority. Added items can be edited later.
 - **Remove** any item, built-in or added, by ticking "Remove this item when saving" and confirming when you save. Removed items disappear from the calculator and its totals. Removed built-in items keep their saved changes and can be brought back from the "Removed items" row (they return at the end of the list); removed added items are deleted.
 - **Reorder** items with the Up and Down buttons, then save. The calculator shows items in the saved order.
