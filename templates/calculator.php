@@ -98,7 +98,7 @@ $shipxio_shipping_startup_calculator_priorities = shipxio_shipping_startup_calcu
                                         <p class="calculator-item-description"><?php echo esc_html($shipxio_shipping_startup_calculator_item['description']); ?></p>
                                     <?php endif; ?>
                                     <?php if ('' !== $shipxio_shipping_startup_calculator_resource_url) : ?>
-                                        <p class="calculator-resource"><a href="<?php echo $shipxio_shipping_startup_calculator_resource_url; ?>"><?php echo esc_html(trim($shipxio_shipping_startup_calculator_item['resource_label'] ?? '') ?: __('Learn more', 'shipxio-shipping-startup-calculator')); ?></a></p>
+                                        <p class="calculator-resource"><a href="<?php echo $shipxio_shipping_startup_calculator_resource_url; ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(trim($shipxio_shipping_startup_calculator_item['resource_label'] ?? '') ?: __('Learn more', 'shipxio-shipping-startup-calculator')); ?></a></p>
                                     <?php endif; ?>
                                     <?php if (isset($shipxio_shipping_startup_calculator_item['aside'])) : ?>
                                         <p class="calculator-item-aside"><?php echo esc_html($shipxio_shipping_startup_calculator_item['aside']); ?></p>
